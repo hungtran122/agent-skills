@@ -1,0 +1,33 @@
+/* FORMAT: DECK — 1920x1080 stage scaled to the window. A slide is a flex column:
+   whatever you put in it, then the footer. Fixed px because the canvas is fixed. */
+:root{
+  --t-display:172px;--t-h1:64px;--t-h2:38px;--t-h3:26px;--t-lead:27px;--t-text:21px;--t-small:18px;--t-label:15px;--t-num:76px;--t-num-xl:230px;
+  --gap:24px;--pad:28px;--mx:96px;--mt:70px;
+}
+html,body{height:100%;overflow:hidden;background:#DEDACF}
+.stage{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;transform-origin:0 0}
+.slide{position:absolute;inset:0;width:1920px;height:1080px;overflow:hidden;display:flex;flex-direction:column;gap:var(--sgap,40px);
+  padding:var(--mt) var(--mx) 0;background:var(--bg);color:var(--fg);visibility:hidden}
+.slide.live{visibility:visible;z-index:1}
+.slide[data-chrome=none]{padding-bottom:64px}
+.slide>*{position:relative;z-index:1}
+.slide>.fill{flex:1;min-height:0}                    /* the part that takes the remaining height */
+.head{display:flex;flex-direction:column;gap:16px}   /* label, h1, rule: optional, may sit inside a grid cell */
+/* run a cell out to the slide edge */
+.bleed-l{margin-left:calc(var(--mx)*-1)}.bleed-r{margin-right:calc(var(--mx)*-1)}
+.bleed-t{margin-top:calc(var(--mt)*-1)}.bleed-b{margin-bottom:-64px}   /* bleed-b needs data-chrome=none */
+/* guides sit exactly on the 12 columns */
+.slide>.guides{position:absolute;inset:0 var(--mx);z-index:0;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--gap);pointer-events:none}
+.guides i{border-left:1px solid color-mix(in srgb,var(--fg) 5%,transparent)}
+.foot{flex:none;margin-top:auto;height:92px;border-top:1px solid var(--fg);display:flex;align-items:center;gap:28px;padding-bottom:18px;
+  font-size:15px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+.foot img{height:44px}.foot .wordmark{font-size:25px;color:var(--fg);text-transform:none}
+.foot .sec{margin-left:auto}.foot .pg{color:var(--fg)}.foot .pg b{color:var(--acc);font-weight:800}
+.brand img{height:80px}.brand .wordmark{font-size:42px}
+@page{size:1920px 1080px;margin:0}
+@media print{
+  html,body{height:auto;overflow:visible}
+  .stage{position:static;width:auto;height:auto;overflow:visible;transform:none!important}
+  .slide{position:relative;visibility:visible!important;break-after:page}
+  .slide:last-child{break-after:auto}
+}

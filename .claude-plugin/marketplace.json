@@ -1,0 +1,13 @@
+{
+  "name": "agent-skills",
+  "owner": { "name": "Hung" },
+  "plugins": [
+    {
+      "name": "swiss-deck",
+      "description": "Swiss-style HTML decks and pages",
+      "source": "./",
+      "strict": false,
+      "skills": ["./skills/swiss-deck"]
+    }
+  ]
+}

@@ -1,0 +1,175 @@
+/* ============================================================
+   SWISS LANGUAGE — tokens, type, grid, primitives.
+   Nothing here knows what a slide is about. Compose freely.
+   ============================================================ */
+:root{
+  --paper:#F4F2ED;--card:#FBFAF6;--ink:#111111;--dim:#6E6A63;--line:#D9D5CC;--past:#C7C1B4;
+  --accent:#E2231A;--on-accent:#FFFFFF;--second:#0B5FB0;   /* --second: only for a real two-way category split */
+  --font:'Archivo','Noto Sans JP',sans-serif;--font-l2:'Noto Sans JP','Archivo',sans-serif;
+  --e:cubic-bezier(.2,.7,.3,1);
+  /* role colors: a tone-* class remaps them for everything inside it */
+  --bg:var(--paper);--fg:var(--ink);--mut:var(--dim);--hair:var(--line);--acc:var(--accent);--face:var(--card);
+  --well:rgba(17,17,17,.06);--base:var(--past);--hot:var(--accent);   /* --acc: accent for text; --hot: accent for filled areas */
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:var(--font);color:var(--fg);background:var(--bg);font-size:var(--t-text);font-weight:500;line-height:1.45}
+img,svg,video{max-width:100%;display:block}
+ul,ol{list-style:none}
+a{color:inherit;text-decoration-thickness:2px;text-underline-offset:.18em;text-decoration-color:var(--acc)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+
+/* ---------- tones: put on a slide, section or block ---------- */
+.tone-paper,.tone-card,.tone-ink,.tone-accent{background:var(--bg);color:var(--fg)}
+.tone-paper{--hot:var(--accent);--bg:var(--paper);--fg:var(--ink);--mut:var(--dim);--hair:var(--line);--acc:var(--accent);--face:var(--card);--well:rgba(17,17,17,.06);--base:var(--past)}
+.tone-card{--hot:var(--accent);--bg:var(--card);--fg:var(--ink);--mut:var(--dim);--hair:var(--line);--acc:var(--accent);--face:var(--paper);--well:rgba(17,17,17,.06);--base:var(--past)}
+.tone-ink{--hot:var(--accent);--bg:var(--ink);--fg:var(--paper);--mut:#B9B5AC;--hair:#3D3C39;--acc:color-mix(in srgb,var(--accent) 90%,#fff);--face:#1D1C1B;--well:rgba(255,255,255,.13);--base:#6E6A63}
+.tone-accent{--bg:var(--accent);--fg:var(--on-accent);--mut:color-mix(in srgb,var(--on-accent) 88%,var(--accent));--hair:color-mix(in srgb,var(--on-accent) 45%,var(--accent));--acc:var(--on-accent);--hot:var(--on-accent);--face:transparent;--well:color-mix(in srgb,var(--on-accent) 20%,var(--accent));--base:color-mix(in srgb,var(--on-accent) 50%,var(--accent))}
+
+/* ---------- type: one family, contrast from size and weight ---------- */
+.display,.h1,.h2{font-weight:800;text-transform:uppercase;text-wrap:balance}
+.display{font-size:var(--t-display);line-height:.94;letter-spacing:-.035em}
+.h1{font-size:var(--t-h1);line-height:1;letter-spacing:-.03em}
+.h2{font-size:var(--t-h2);line-height:1.08;letter-spacing:-.02em}
+.h3{font-size:var(--t-h3);line-height:1.22;letter-spacing:-.01em;font-weight:700}
+.lead{font-size:var(--t-lead);line-height:1.45;color:var(--mut)}
+.text{font-size:var(--t-text);line-height:1.5;color:var(--mut)}
+.small{font-size:var(--t-small);line-height:1.45;color:var(--mut)}
+.lead b,.text b,.small b{color:var(--fg);font-weight:700}
+.label{font-size:var(--t-label);font-weight:800;letter-spacing:.14em;line-height:1.3;text-transform:uppercase}
+.num{font-size:var(--t-num);font-weight:800;letter-spacing:-.035em;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.num.xl{font-size:var(--t-num-xl);letter-spacing:-.045em;line-height:.9}
+.num small{font-size:.45em;letter-spacing:-.01em}
+.hl{color:var(--acc)}
+.mut{color:var(--mut)}
+.outline{color:transparent;-webkit-text-stroke:2px color-mix(in srgb,var(--fg) 55%,transparent)}
+.l2{display:block;font-family:var(--font-l2);font-weight:500;color:var(--mut);text-transform:none;letter-spacing:0;line-height:1.4;font-size:.82em;margin-top:.25em}
+.display .l2,.h1 .l2{font-size:.44em}
+.measure{max-width:62ch}
+
+/* ---------- grid: 12 columns, any division ---------- */
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--gap)}
+.c1{grid-column-end:span 1}.c2{grid-column-end:span 2}.c3{grid-column-end:span 3}.c4{grid-column-end:span 4}.c5{grid-column-end:span 5}.c6{grid-column-end:span 6}
+.c7{grid-column-end:span 7}.c8{grid-column-end:span 8}.c9{grid-column-end:span 9}.c10{grid-column-end:span 10}.c11{grid-column-end:span 11}.c12{grid-column-end:span 12}
+.at2{grid-column-start:2}.at3{grid-column-start:3}.at4{grid-column-start:4}.at5{grid-column-start:5}.at6{grid-column-start:6}
+.at7{grid-column-start:7}.at8{grid-column-start:8}.at9{grid-column-start:9}.at10{grid-column-start:10}
+.r2{grid-row:span 2}.r3{grid-row:span 3}
+.stack{display:flex;flex-direction:column;gap:var(--s,16px);min-width:0}
+.line{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--s,16px)}
+.push{margin-top:auto}             /* inside .stack: sink to the bottom */
+.mid{align-self:center}.end{align-self:end}
+
+/* ---------- rules ---------- */
+.rule{height:3px;background:var(--fg);border:0;width:100%}
+.hair{height:1px;background:var(--hair);border:0;width:100%}
+.slab{height:14px;width:264px;max-width:40%;background:var(--acc);border:0}
+
+/* ---------- block: the only container ---------- */
+.block{background:var(--face);border:1px solid var(--hair);border-top:3px solid var(--fg);padding:var(--pad);min-width:0}
+.block.open{background:none;border-width:3px 0 0;padding:calc(var(--pad)*.7) 0 0}   /* rule only, no box */
+.block.maybe{background:none;border:2px dashed var(--base)}                          /* not decided yet */
+.block.mark{border-top-color:var(--acc)}
+.block.second{border-top-color:var(--second)}
+.block.tone-ink,.block.tone-accent,.block.tone-card,.block.tone-paper{background:var(--bg)}
+.block.tone-ink,.block.tone-accent{border-color:var(--bg)}
+
+/* ---------- small marks ---------- */
+.chip{display:inline-block;border:1.5px solid var(--fg);padding:.5em .9em;font-size:var(--t-small);font-weight:600;line-height:1.2}
+.stamp{display:inline-block;background:var(--accent);color:var(--on-accent);padding:.35em .7em;font-weight:800;letter-spacing:.08em;line-height:1.2;text-transform:uppercase}
+.tone-accent .stamp{background:var(--ink);color:var(--paper)}
+.key{display:inline-flex;align-items:center;justify-content:center;width:2em;height:2em;background:var(--accent);color:var(--on-accent);font-weight:800;flex-shrink:0}
+.stack>:is(.chip,.stamp,.key){align-self:flex-start}
+.dash>li{position:relative;padding-left:1.5em;margin-top:.6em}
+.dash>li::before{content:'';position:absolute;left:0;top:.72em;width:.85em;height:2px;background:var(--acc)}
+
+/* ---------- rows: index, schedule, ranking. --cols sets the columns ---------- */
+.rows{border-top:2px solid var(--fg)}
+.row{display:grid;grid-template-columns:var(--cols,auto 1fr);gap:var(--gap);align-items:center;padding:var(--row,20px) 0;border-bottom:1px solid var(--hair)}
+.rows.top .row{align-items:start}
+
+/* ---------- table ---------- */
+.tbl{width:100%;border-collapse:collapse;border-top:2px solid var(--fg);font-size:var(--t-text)}
+.tbl th{font-size:var(--t-label);font-weight:800;letter-spacing:.1em;text-transform:uppercase;text-align:left;color:var(--mut)}
+.tbl th,.tbl td{padding:.75em 1em .75em 0;border-bottom:1px solid var(--hair);vertical-align:baseline}
+.tbl .n{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
+.tbl .n{padding-right:2.2em}
+.tbl tr>:last-child{padding-right:0}
+.tbl-scroll{overflow-x:auto}
+
+/* ---------- bars: labels and values size themselves ---------- */
+.bars{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px 20px;align-items:center}
+.bar{display:grid;grid-column:1/-1;grid-template-columns:subgrid;align-items:center}
+.bar>span{font-size:var(--t-small);font-weight:600;color:var(--mut)}
+.bar>b{font-size:var(--t-h3);font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.track{height:var(--h,38px);background:var(--well);position:relative}
+.track i{position:absolute;inset:0 auto 0 0;width:var(--w);background:var(--fg)}
+.track i.was{background:var(--base)}.track i.hot{background:var(--hot)}.track i.second{background:var(--second)}
+
+/* ---------- svg charts ---------- */
+svg text{font-family:var(--font);fill:var(--fg)}
+.arc{stroke-dasharray:var(--p) 1;fill:none}      /* ring share: style="--p:.75" */
+.wire{stroke-dasharray:1;fill:none}
+
+/* ---------- flow: any number of steps, arrows drawn for you ---------- */
+.flow{display:flex;align-items:stretch;gap:60px}
+.flow>*{flex:1;position:relative;min-width:0}
+.flow>*+*::before{content:'→';position:absolute;left:-60px;width:60px;top:50%;transform:translateY(-50%);text-align:center;font-size:30px;font-weight:500;color:var(--flow,var(--ink));letter-spacing:0;line-height:1}
+.tone-ink .flow{--flow:var(--paper)}.tone-accent .flow{--flow:var(--on-accent)}
+.flow.down{flex-direction:column;gap:44px}
+.flow.down>*+*::before{content:'↓';left:0;top:-22px;width:60px}
+
+/* ---------- time: any number of stops on a line ---------- */
+.time{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:var(--gap)}
+.time>*{position:relative;padding-top:34px}
+.time>*::before{content:'';position:absolute;top:6px;left:0;right:calc(var(--gap)*-1);height:2px;background:var(--hair)}
+.time>:last-child::before{right:0}
+.time>*::after{content:'';position:absolute;top:0;left:0;width:14px;height:14px;background:var(--fg)}
+.time>.hot::after{background:var(--acc)}
+.time.down{display:block}
+.time.down>*{padding:0 0 30px 40px}
+.time.down>*::before{top:6px;bottom:-6px;left:6px;right:auto;width:2px;height:auto}
+.time.down>:last-child::before{display:none}
+.time.down>*::after{top:6px}
+
+/* ---------- figure ---------- */
+.fig{display:flex;flex-direction:column;min-width:0;min-height:0}
+.fig>.label{align-self:flex-start;background:var(--fg);color:var(--bg);padding:.5em 1em}
+.fig>img,.fig>.ph{flex:1;min-height:0;width:100%;object-fit:cover;border-top:3px solid var(--fg)}
+.fig.fit>img{object-fit:contain;background:#fff}
+.ph{display:flex;align-items:center;justify-content:center;background:var(--base);color:var(--fg);font-size:var(--t-small);font-weight:600;text-align:center;padding:24px;min-height:120px}
+.wordmark{font-weight:800;letter-spacing:-.03em;line-height:1}
+
+/* ---------- motion: add data-in, order and delay come from the runtime ---------- */
+.js [data-in]{opacity:0;transform:translateY(24px);transition:opacity .55s var(--e) var(--d,0s),transform .55s var(--e) var(--d,0s)}
+.js [data-in=left]{transform:translateX(-32px)}.js [data-in=right]{transform:translateX(32px)}
+.js [data-in=pop]{transform:scale(.94)}.js [data-in=fade]{transform:none}
+.js [data-in=grow]{opacity:1;transform:scaleX(0);transform-origin:0 50%}
+.js .live [data-in]{opacity:1;transform:none}
+.js .track i{width:0;transition:width 1s var(--e) calc(var(--d,0s) + .2s)}
+.js .live .track i{width:var(--w)}
+.js .wire{stroke-dashoffset:1;transition:stroke-dashoffset 1.1s var(--e) .5s}
+.js .live .wire{stroke-dashoffset:0}
+.js .arc{stroke-dasharray:0 1;transition:stroke-dasharray 1.1s var(--e) .4s}
+.js .live .arc{stroke-dasharray:var(--p) 1}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;transition-delay:0s!important;animation:none!important}}
+
+/* ---------- scripts that need more air or have no capitals ---------- */
+:lang(vi) .display{line-height:1.14;letter-spacing:-.025em;font-size:calc(var(--t-display)*.84)}
+:lang(vi) .h1{line-height:1.16;letter-spacing:-.02em;font-size:calc(var(--t-h1)*.9)}
+:lang(vi) .h2{line-height:1.22;letter-spacing:-.01em}
+:lang(ja) :is(.display,.h1,.h2){letter-spacing:0;line-height:1.2;font-size:calc(var(--sz,1em))}
+:lang(ja) .display{--sz:var(--t-display)*.74}:lang(ja) .h1{--sz:var(--t-h1)*.84}:lang(ja) .h2{--sz:var(--t-h2)*.9}
+
+@media print{
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact;transition:none!important}
+  .js [data-in]{opacity:1!important;transform:none!important}
+  .js .track i{width:var(--w)!important}
+  .js .wire{stroke-dashoffset:0!important}.js .arc{stroke-dasharray:var(--p) 1!important}
+  .edit-btn,.edit-note{display:none!important}
+}
+
+/* ---------- inline editor ---------- */
+.edit-btn{position:fixed;top:0;left:0;z-index:99;width:72px;height:72px;border:0;background:var(--accent);color:var(--on-accent);font:800 14px var(--font);cursor:pointer;opacity:0;transition:opacity .2s}
+.edit-btn:hover,.edit-btn:focus-visible,.editing .edit-btn{opacity:1}
+.edit-note{position:fixed;bottom:14px;left:14px;z-index:99;background:var(--ink);color:var(--paper);font:700 13px var(--font);padding:8px 14px;display:none}
+.editing .edit-note{display:block}
+.editing [contenteditable]:hover,.editing [contenteditable]:focus{outline:1px dashed var(--accent);outline-offset:3px}

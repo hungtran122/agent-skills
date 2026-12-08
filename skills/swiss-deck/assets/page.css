@@ -1,0 +1,35 @@
+/* FORMAT: PAGE — scrolling, responsive. Same primitives, fluid sizes. */
+:root{
+  --t-display:clamp(52px,11vw,168px);--t-h1:clamp(34px,5vw,64px);--t-h2:clamp(25px,2.8vw,36px);--t-h3:clamp(20px,1.7vw,24px);
+  --t-lead:clamp(19px,1.8vw,24px);--t-text:17px;--t-small:15px;--t-label:13px;--t-num:clamp(44px,5vw,72px);--t-num-xl:clamp(96px,17vw,240px);
+  --gap:24px;--pad:clamp(20px,2vw,30px);--mx:clamp(20px,5vw,96px);--sy:clamp(56px,8vw,120px);
+}
+html{scroll-behavior:smooth}
+body{overflow-x:clip}
+.sec{padding:var(--sy) max(var(--mx),calc((100% - var(--wide,1360px))/2));background:var(--bg);color:var(--fg);scroll-margin-top:60px}
+.sec.tight{padding-block:calc(var(--sy)*.5)}
+.sec.joined{padding-top:0}
+.sec>*+*{margin-top:var(--sgap,clamp(28px,3.5vw,48px))}
+.head{display:flex;flex-direction:column;gap:14px}
+.topbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:28px;padding:14px max(var(--mx),calc((100% - var(--wide,1360px))/2));background:var(--bg);border-bottom:1px solid var(--fg);font-size:15px;font-weight:600}
+.topbar nav{margin-left:auto;display:flex;gap:24px;overflow-x:auto;white-space:nowrap}
+.topbar nav a{text-decoration:none}.topbar nav a:hover{color:var(--acc)}
+.topbar .brand{flex-shrink:0}.topbar img{height:34px}.topbar .wordmark{font-size:21px}
+.fig>img{flex:none;height:auto}
+.bleed{margin-inline:calc(50% - 50vw)}
+@media (max-width:960px){
+  .grid>:is(.c2,.c3,.c4){grid-column:auto/span 6}
+  .grid>:is(.c5,.c6,.c7,.c8,.c9,.c10,.c11){grid-column:1/-1}
+  .flow{flex-direction:column;gap:44px}
+  .flow>*+*::before{content:'↓';left:0;top:-22px;width:44px}
+  .time{display:block}.time>*{padding:0 0 28px 36px}
+  .time>*::before{top:6px;bottom:-6px;left:6px;right:auto;width:2px;height:auto}
+  .time>:last-child::before{display:none}.time>*::after{top:6px}
+}
+@media (max-width:600px){
+  .grid>*{grid-column:1/-1!important;grid-row:auto!important}
+  .grid>.half{grid-column:span 6!important}
+  .row{grid-template-columns:var(--cols-sm,1fr);gap:8px}
+  .topbar nav{gap:16px}
+}
+@media print{.topbar{position:static}.block,.row,.fig{break-inside:avoid}}
